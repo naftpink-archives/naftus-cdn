@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="<%= locale %>">
+<head>
+    <%- include('../partials/head'); %>
+</head>
+<body class="bg-dark text-white">
+<%- include('../partials/nav'); %>
+<h1 class="text-center">Image Hosting App</h1>
+<div id="fileList" class="container py-4 d-flex flex-wrap gap-3 justify-content-center">
+    <script>
+        fetch('/getFiles')
+            .then(response => response.json())
+            .then(files => {
+                const fileList = document.getElementById('fileList');
+                files.forEach(file => {
+                    const link = document.createElement('a');
+                    link.href = file;
+                    const img = document.createElement('img');
+                    img.src = file;
+                    img.width = 100;
+                    img.height = 100;
+                    img.className = 'object-fit-cover rounded';
+                    link.appendChild(img);
+                    fileList.appendChild(link);
+                });
+            })
+            .catch(error => {
+                console.error('Could not list the directory.', error);
+            });
+    </script>
+</div>
+<%- include('../partials/footer'); %>
+</body>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+</html>

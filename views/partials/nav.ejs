@@ -1,0 +1,23 @@
+<% available_loc = ['pl', 'de', 'en', 'fr']; %>
+<% const getFlagEmoji = countryCode=>String.fromCodePoint(...[...countryCode.toUpperCase()].map(x=>0x1f1a5+x.charCodeAt())); %>
+<% curr_loc = locale %>
+<nav class="navbar navbar-dark navbar-expand-md bg-dark py-3">
+        <div class="container"><a class="navbar-brand d-flex align-items-center" href="/"><span>naftus-cdn</span></a><button data-bs-toggle="collapse" class="navbar-toggler" data-bs-target="#navcol-5"><span class="visually-hidden">Toggle navigation</span><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="navcol-5">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="/"><%= __("homepage") %></a></li>
+                    <li class="nav-item"><a class="nav-link" href="/upload"><%= __("upload") %></a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <%= getFlagEmoji((locale !== 'en'? locale : 'US')) %> <%= locale.toUpperCase() %>
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <% available_loc.filter(loc => !loc.includes(curr_loc)).forEach(loc => { %>
+                                <li><a class="dropdown-item" href="/language/<%- loc -%>"><%- getFlagEmoji((loc !== 'en'? loc : 'US')) -%> <%- loc.replace('en-', '').toUpperCase() -%></a></li>
+                            <% }); %>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>

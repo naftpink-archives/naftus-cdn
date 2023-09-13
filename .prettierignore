@@ -1,0 +1,5 @@
+./users.json
+./package.json
+.gitignore
+node_modules
+bun.lockb

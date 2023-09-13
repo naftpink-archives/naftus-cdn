@@ -1,0 +1,10 @@
+node_modules
+package-lock.json
+.idea
+.env
+users.json
+public/*.jpg
+public/*.jpeg
+public/*.png
+public/*.gif
+bun.lockb
